@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conectar cuenta · DELAV STATS</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="login">
+  <div class="box">
+    <img class="badge" src="img/badge-mint.png" alt="DE LA V Records">
+    <div class="wordmark"><img src="img/wordmark-mint.png" alt="DELAV"><small>CONECTAR CUENTA</small></div>
+    <p id="txt">Copia este código y pégalo en la terminal donde ejecutaste <code>conectar.py</code>.</p>
+    <input type="text" id="code" readonly>
+    <button class="btn" id="copy">Copiar código</button>
+    <div class="msg" id="m"></div>
+  </div>
+</section>
+<script>
+  const q = new URLSearchParams(location.search);
+  const code = q.get("code");
+  if (code) document.getElementById("code").value = code;
+  else {
+    document.getElementById("txt").textContent = "No ha llegado ningún código. " + (q.get("error_description") || q.get("error") || "Vuelve a intentarlo desde conectar.py.");
+    document.getElementById("code").classList.add("hidden");
+    document.getElementById("copy").classList.add("hidden");
+  }
+  document.getElementById("copy").onclick = async () => {
+    await navigator.clipboard.writeText(code);
+    const m = document.getElementById("m"); m.textContent = "Copiado ✔"; m.className = "msg ok";
+  };
+</script>
+</body>
+</html>

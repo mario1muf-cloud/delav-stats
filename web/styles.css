@@ -1,0 +1,100 @@
+:root {
+  --brand: #72d0b0;          /* mint DELAV (sacado de los logos originales) */
+  --bg: #0a0a0b;
+  --panel: #131315;
+  --panel-2: #1a1a1d;
+  --line: #26262a;
+  --text: #fafaf4;
+  --muted: #8c8c92;
+  --up: #3ddc84;
+  --down: #ff5c5c;
+  --warn: #ffb547;
+  --radius: 14px;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; }
+a { color: var(--brand); text-decoration: none; }
+button, input, select { font: inherit; color: inherit; }
+.hidden { display: none !important; }
+
+/* ---------- cabecera ---------- */
+header.top {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  padding: 16px 28px; background: rgba(10,10,11,.92); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.wordmark { line-height: 1; }
+.wordmark img { display: block; height: 24px; width: auto; }
+.wordmark small { display: block; font-size: 10px; letter-spacing: .32em; color: var(--muted); margin-top: 4px; font-weight: 700; }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-left: auto; align-items: center; }
+.seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.seg button { border: 0; background: none; padding: 6px 12px; border-radius: 999px; cursor: pointer; color: var(--muted); font-weight: 700; font-size: 12px; }
+.seg button.on { background: var(--text); color: var(--bg); }
+select, input[type=text], input[type=email], input[type=number], input[type=date] {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0;
+}
+.btn { background: var(--brand); color: #0a0a0b; border: 0; border-radius: 10px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.btn:disabled { opacity: .5; cursor: default; }
+
+main { padding: 24px 28px 60px; max-width: 1400px; margin: 0 auto; display: grid; gap: 20px; }
+.banner { padding: 10px 14px; border-radius: 10px; background: var(--panel-2); border: 1px dashed var(--line); color: var(--muted); font-size: 13px; }
+.banner.warn { border-color: var(--warn); color: var(--warn); }
+
+/* ---------- KPIs ---------- */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.kpi .label { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.kpi .value { font-size: 32px; font-weight: 700; letter-spacing: -.02em; margin: 8px 0 6px; }
+.delta { font-size: 12px; font-weight: 700; }
+.delta.up { color: var(--up); } .delta.down { color: var(--down); } .delta.flat { color: var(--muted); }
+.kpi .sub { color: var(--muted); font-size: 12px; }
+
+/* ---------- tarjetas ---------- */
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; min-width: 0; }
+.card h2 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.card .head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.card .head .seg { margin-left: auto; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 1000px) { .grid-2 { grid-template-columns: 1fr; } }
+.chart-box { position: relative; height: 300px; }
+
+/* ---------- tablas ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+.acc { display: flex; align-items: center; gap: 10px; }
+.avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--panel-2); object-fit: cover; flex: none; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--muted); }
+.pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--panel-2); color: var(--muted); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.status-ok { color: var(--up); } .status-err { color: var(--down); } .status-warn { color: var(--warn); }
+.thumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--panel-2); flex: none; }
+.post-title { max-width: 360px; overflow: hidden; text-overflow: ellipsis; display: block; }
+
+/* ---------- formularios ---------- */
+.forms { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 1000px) { .forms { grid-template-columns: 1fr; } }
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 10px; }
+label.f { display: grid; gap: 6px; font-size: 12px; color: var(--muted); font-weight: 700; }
+.msg { font-size: 12px; color: var(--muted); margin-top: 8px; min-height: 16px; }
+.msg.ok { color: var(--up); } .msg.err { color: var(--down); }
+details summary { cursor: pointer; color: var(--muted); font-size: 12px; margin-top: 10px; }
+code { background: var(--panel-2); padding: 2px 6px; border-radius: 6px; font-size: 12px; }
+
+/* ---------- login ---------- */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.login .box { width: 100%; max-width: 380px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 32px; display: grid; gap: 14px; }
+.login .wordmark img { height: 34px; }
+.login .wordmark { margin-bottom: 8px; }
+.login .badge { width: 120px; height: auto; margin-bottom: 6px; }
+.login p { color: var(--muted); margin: 0; line-height: 1.5; }
+
+footer { color: var(--muted); font-size: 12px; text-align: center; padding: 0 0 30px; }
+.login .badge, .login .wordmark { justify-self: center; text-align: center; }
+.login .wordmark img { margin: 0 auto; }
+.login p { text-align: center; }
